@@ -47,6 +47,7 @@
     if (at) film.addEventListener('loadedmetadata', () => { film.currentTime = at; if (resume) play(film); }, { once: true });
   }
   frameFilm();
+  addEventListener('resize', frameFilm);
   film.addEventListener('ended', () => { film.currentTime = LOOP_FROM; play(film); });
   if (!reduce) {
     // the film rests while it is off screen
@@ -64,119 +65,10 @@
     else if (resumeOnShow) music.play();
   });
 
-  /* ---------- the ribbon: her sash leaves the film and runs down to the letter ---------- */
-  const ribbon = $('#ribbon');
-  const NS = 'http://www.w3.org/2000/svg';
-  const css = getComputedStyle(document.documentElement);
-  const token = n => css.getPropertyValue(n).trim();
-  const make = (tag, attrs, parent) => {
-    const el = document.createElementNS(NS, tag);
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(el);
-    return el;
-  };
-  let trail = [], reveal = null, tip = null, sashY = 0, pageH = 0;
-
-  const starPoints = r => [...Array(16)].map((_, i) => {
-    const a = i * Math.PI / 8, k = i % 4 === 0 ? 1 : i % 2 === 0 ? .44 : .14;
-    return `${(Math.sin(a) * r * k).toFixed(1)},${(-Math.cos(a) * r * k).toFixed(1)}`;
-  }).join(' ');
-
-  function layoutRibbon() {
-    const W = main.clientWidth; pageH = main.offsetHeight;
-    const cover = $('#cover'), invite = $('#invite'), when = $('#when'), thanks = $('#thanks');
-    // where the sash sits inside the film, whether the film is cropped or shown whole
-    const wide = shape === 'landscape';
-    const vw = wide ? 1920 : 1080, vh = wide ? 1080 : 2100;
-    const box = { x: film.offsetLeft, y: film.offsetTop, w: film.offsetWidth || W, h: film.offsetHeight || cover.offsetHeight };
-    const scale = (film.classList.contains('whole') ? Math.min : Math.max)(box.w / vw, box.h / vh);
-    const cw = vw * scale, ch = vh * scale;
-    const left = box.x + (box.w - cw) / 2, topY = box.y + (box.h - ch) / 2;
-    const right = Math.min(W, left + cw);
-    const thick = (wide ? 188 : 210) * scale;
-    sashY = topY + ch * .85;
-
-    const edge = Math.max(11, Math.min(W * .05, 80));
-    const gapAt = s => Math.min(90, s.offsetHeight * .1);
-    const b1 = when.offsetTop, b2 = thanks.offsetTop;
-    const waxSeal = $('.letter > .wax');
-    const stage = $('.stage'), letter = $('.letter');
-    // measured from layout, not from the screen, so the letter's entrance does not move it
-    const sealX = thanks.offsetLeft + $('.thanks-grid').offsetLeft + stage.offsetLeft + letter.offsetLeft + letter.offsetWidth / 2;
-    const sealY = thanks.offsetTop + $('.thanks-grid').offsetTop + stage.offsetTop + letter.offsetTop + waxSeal.offsetHeight * .1;
-    const g1 = gapAt(invite), g2 = gapAt(when);
-    // only the very tail of the film's sash, so her name stays clear; further in where the film's sides fade
-    const x0 = right - (film.classList.contains('narrower') ? cw * .075 : 8);
-
-    // cubic pieces: [start, control, control, end]
-    const pieces = [];
-    let at = [x0, sashY];
-    const to = (c1, c2, end) => { pieces.push([at, c1, c2, end]); at = end; };
-    to([right + 24, sashY - 12], [W + 26, sashY + 100], [W - edge, sashY + 190]);
-    to([W - edge - 30, sashY + 300], [W - edge + 16, b1 - g1 - 140], [W - edge, b1 - g1]);
-    to([W - edge - 10, b1 + 10], [edge + 10, b1 - 10], [edge, b1 + g1]);
-    to([edge - 12, b1 + g1 + 180], [edge + 30, b2 - g2 - 180], [edge, b2 - g2]);
-    to([edge - 6, b2 + 30], [sealX - W * .28, sealY - 70], [sealX, sealY]);
-
-    trail = [];
-    let length = 0, last = null;
-    pieces.forEach(([p0, p1, p2, p3], n) => {
-      for (let i = n ? 1 : 0; i <= 70; i++) {
-        const t = i / 70, u = 1 - t;
-        const at3 = k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k];
-        const p = { x: at3(0), y: at3(1) };
-        if (last) length += Math.hypot(p.x - last.x, p.y - last.y);
-        p.s = length; trail.push(p); last = p;
-      }
-    });
-
-    // the sash is as wide as it is in the film where it starts, then narrows to a slim ribbon
-    const slim = Math.max(15, Math.min(W * .03, 30));
-    const widthAt = s => slim + (thick - slim) * Math.pow(Math.max(0, 1 - s / 260), 2);
-    const offset = (k) => trail.map((p, i) => {
-      const a = trail[Math.max(0, i - 1)], b = trail[Math.min(trail.length - 1, i + 1)];
-      const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      const w = widthAt(p.s) * k;
-      return `${(p.x - (b.y - a.y) / d * w).toFixed(1)} ${(p.y + (b.x - a.x) / d * w).toFixed(1)}`;
-    });
-
-    ribbon.textContent = '';
-    ribbon.setAttribute('viewBox', `0 0 ${W} ${pageH}`);
-    const defs = make('defs', {}, ribbon);
-    const grad = make('linearGradient', { id: 'cloth', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: sashY, y2: sealY }, defs);
-    ['--sash-dark', '--sash-light', '--sash', '--sash-light', '--sash', '--sash-light', '--sash-dark'].forEach((n, i) => make('stop', { offset: i / 6, 'stop-color': token(n) }, grad));
-    const clip = make('clipPath', { id: 'drawn' }, defs);
-    reveal = make('rect', { x: 0, y: 0, width: W, height: pageH }, clip);
-    const body = make('g', { 'clip-path': 'url(#drawn)' }, ribbon);
-    make('path', { d: `M ${offset(.5).join(' L ')} L ${offset(-.5).reverse().join(' L ')} Z`, fill: 'url(#cloth)' }, body);
-    [-.36, .36].forEach(k => make('path', { d: `M ${offset(k).join(' L ')}`, fill: 'none', stroke: token('--white'), 'stroke-width': Math.max(.8, slim * .05), opacity: .75 }, body));
-    tip = make('polygon', { points: starPoints(slim * 1.15), fill: token('--gold') }, ribbon);
-    drawRibbon();
-  }
-
-  // the ribbon unrolls a little ahead of the scroll, with a star riding its tip
-  function drawRibbon() {
-    if (!reveal) return;
-    const still = reduce || !gsap;
-    // nothing is added to the film until the page starts to move
-    const front = still ? pageH : scrollY < 4 ? 0 : Math.min(pageH, sashY - 30 + scrollY * 1.45);
-    reveal.setAttribute('height', Math.max(0, front));
-    let p = null;
-    for (const q of trail) { if (q.y > front) break; p = q; }
-    const done = still || front >= trail[trail.length - 1].y || scrollY < 8;
-    tip.style.display = done || !p ? 'none' : '';
-    if (p) tip.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${front % 360})`);
-  }
-
-  let pending = 0;
-  const relayout = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(layoutRibbon); };
-  addEventListener('resize', () => { frameFilm(); relayout(); });
-  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(main);
-  if (document.fonts) document.fonts.ready.then(relayout);
-  layoutRibbon();
-
   /* ---------- stars that drift, confetti that bursts ---------- */
   const canvas = $('#motes'), g = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const token = n => css.getPropertyValue(n).trim();
   const COLOURS = ['--gold', '--white', '--rose', '--sash', '--pink-deep', '--gold'].map(token);
   let W = 0, H = 0;
   const sizeCanvas = () => {
@@ -241,7 +133,6 @@
     controls.hidden = false;
     music.rewind();
     setSound(true); // the verse begins once the curtain is gone
-    layoutRibbon();
     if (ST) ST.refresh();
   };
 
@@ -272,7 +163,6 @@
   /* ---------- each screen performs when it arrives ---------- */
   gsap.registerPlugin(ST);
   ST.config({ ignoreMobileResize: true });
-  ST.create({ start: 0, end: 'max', onUpdate: drawRibbon });
 
   const wipeFrom = { clipPath: 'inset(-30% 100% -30% 0)' };
   const wipeTo = { clipPath: 'inset(-30% -6% -30% 0)', duration: 1.4, ease: 'power1.inOut' };
