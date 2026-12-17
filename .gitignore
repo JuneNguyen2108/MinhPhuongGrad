@@ -1,0 +1,13 @@
+node_modules/
+film/out/
+.env
+.DS_Store
+.vscode/
+.github/modernize/
+film/.impeccable/
+
+# personal originals, not needed to run the site
+/*.jpg
+/*.mp4
+/*.docx
+/Music.mp3

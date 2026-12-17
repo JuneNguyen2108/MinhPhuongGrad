@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- luôn tải mới, không dùng bản lưu trong trình duyệt -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Thiệp mời tốt nghiệp của Nguyễn Ngọc Minh Phương, 26.12.2026</title>
+  <meta name="description" content="Trân trọng kính mời đến dự lễ tốt nghiệp của tân cử nhân Nguyễn Ngọc Minh Phương, 26.12.2026 tại Học viện Ngân hàng.">
+  <meta name="theme-color" content="#F5DCE4">
+  <meta property="og:title" content="Thiệp mời tốt nghiệp của Minh Phương">
+  <meta property="og:description" content="26.12.2026, Học viện Ngân hàng">
+  <meta property="og:image" content="assets/film/poster-landscape.jpg">
+  <script>
+    document.documentElement.classList.add('js');
+    // mỗi lần tải lại là bắt đầu lại từ đầu: tấm màn đóng, ở đầu trang
+    window.v = '?v=' + Date.now();
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+    document.write('<link rel="stylesheet" href="styles.css' + v + '">');
+  </script>
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="mortar" viewBox="0 0 220 150">
+    <path class="cap-base" d="M58 74v36c22 20 82 20 104 0V74l-52 26Z"/>
+    <path class="cap-top" d="M0 56 110 8l110 48-110 48Z"/>
+    <path class="cap-cord" d="M110 56q62 6 78 16l2 50"/>
+    <path class="cap-tassel" d="M182 118l-6 30h28l-6-30Z"/>
+  </symbol>
+</svg>
+
+<!-- Tấm màn mở thiệp -->
+<div id="gate" role="dialog" aria-modal="true" aria-label="Mở thiệp mời">
+  <div class="drape drape-l" aria-hidden="true"></div>
+  <div class="drape drape-r" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true"><div></div></div>
+  <div class="gate-ui">
+    <p class="gate-title">Thiệp mời <span>tốt nghiệp</span></p>
+    <button id="seal" type="button" aria-label="Mở thiệp">
+      <span class="wax" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#mortar"/></svg></span>
+    </button>
+    <p class="gate-hint">Chạm vào dấu sáp để mở</p>
+  </div>
+</div>
+
+<canvas id="motes" aria-hidden="true"></canvas>
+<div class="controls" hidden>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Bật hoặc tắt nhạc">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</div>
+
+<main>
+  <!-- dải lụa nối từ dải sash trong phim xuống đến lá thư -->
+  <svg id="ribbon" aria-hidden="true"></svg>
+
+  <!-- 1. Phim mở đầu (Remotion): ảnh duy nhất của Minh Phương và dải sash -->
+  <section id="cover" class="screen" aria-label="Graduation Ceremony">
+    <h1 class="sr-only">Graduation Ceremony. Nguyễn Ngọc Minh Phương, Accounting and Auditing. 26.12.2026.</h1>
+    <video id="film" muted playsinline preload="auto" poster="assets/film/poster-portrait.jpg" aria-hidden="true"></video>
+    <noscript><picture><source media="(orientation: landscape)" srcset="assets/film/poster-landscape.jpg"><img src="assets/film/poster-portrait.jpg" alt="Nguyễn Ngọc Minh Phương trong lễ phục tốt nghiệp, dải sash xanh"></picture></noscript>
+  </section>
+
+  <!-- 2. Lời mời -->
+  <section id="invite" class="screen">
+    <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="invite">
+      <svg class="cap" viewBox="0 0 220 150" aria-hidden="true"><use href="#mortar"/></svg>
+      <h2 class="script write">Trân trọng kính mời</h2>
+      <p class="rise">đến dự lễ tốt nghiệp của tân cử nhân</p>
+      <p class="name" aria-label="Nguyễn Ngọc Minh Phương"><span class="write">Nguyễn Ngọc</span><span class="write">Minh Phương</span></p>
+      <p class="divider" aria-hidden="true"><i></i></p>
+      <p class="rise">Khoa Kế toán - Kiểm toán</p>
+    </div>
+  </section>
+
+  <!-- 3. Thời gian, đếm ngược, địa điểm -->
+  <section id="when" class="screen">
+    <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 class="sr-only">Thời gian và địa điểm</h2>
+    <div class="when-grid">
+      <div class="date">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" pathLength="1"/><circle cx="100" cy="100" r="88" pathLength="1"/></svg>
+        <p class="rise">08:15, thứ Bảy</p>
+        <p class="day"><span>26</span></p>
+        <p class="rise">tháng 12, 2026</p>
+      </div>
+      <div class="place">
+        <div class="countdown" id="countdown" role="timer" aria-label="Thời gian còn lại đến lễ tốt nghiệp">
+          <p class="unit"><b data-u="d">00</b><span>ngày</span></p>
+          <p class="unit"><b data-u="h">00</b><span>giờ</span></p>
+          <p class="unit"><b data-u="m">00</b><span>phút</span></p>
+          <p class="unit"><b data-u="s">00</b><span>giây</span></p>
+        </div>
+        <p class="today script" id="today" hidden>Hôm nay là ngày vui rồi!</p>
+        <p class="venue script write">Học viện Ngân hàng</p>
+        <p class="rise">12 Chùa Bộc, Hà Nội</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Lá thư và lời hẹn -->
+  <section id="thanks" class="screen">
+    <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="thanks-grid">
+      <div class="stage">
+        <article class="letter">
+          <span class="wax" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#mortar"/></svg></span>
+          <h2 class="script">Lời cảm ơn</h2>
+          <div class="letter-body">
+            <p>Vậy là hành trình thanh xuân tại Học viện Ngân hàng đã chính thức khép lại với thật nhiều kỷ niệm đáng nhớ.</p>
+            <p>Cảm ơn gia đình, bạn bè và những người thân yêu đã luôn đồng hành, yêu thương và tiếp thêm động lực cho mình trong suốt chặng đường vừa qua.</p>
+            <p>Minh Phún rất mong mọi người sẽ đến chung vui và cùng mình lưu giữ khoảnh khắc đặc biệt này! 🎓</p>
+          </div>
+        </article>
+        <div class="envelope" aria-hidden="true"><i class="env-back"></i><i class="env-flap"></i><i class="env-front"></i><i class="env-seal"></i></div>
+      </div>
+      <div class="goodbye">
+        <div class="caps" aria-hidden="true">
+          <svg viewBox="0 0 220 150"><use href="#mortar"/></svg><svg viewBox="0 0 220 150"><use href="#mortar"/></svg><svg viewBox="0 0 220 150"><use href="#mortar"/></svg>
+          <svg viewBox="0 0 220 150"><use href="#mortar"/></svg><svg viewBox="0 0 220 150"><use href="#mortar"/></svg><svg viewBox="0 0 220 150"><use href="#mortar"/></svg>
+        </div>
+        <p class="script bye write">Hẹn gặp!</p>
+        <p class="script thank write">Thank you!</p>
+        <p class="quote rise">“Sự hiện diện của bạn chính là món quà ý nghĩa mà mp vô cùng trân quý trong ngày đặc biệt này.”</p>
+        <p class="script sign write">Minh Phún</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>document.write('<script src="music.js' + v + '"><\/script><script src="app.js' + v + '"><\/script>');</script>
+</body>
+</html>
